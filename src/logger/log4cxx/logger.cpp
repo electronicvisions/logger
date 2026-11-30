@@ -56,7 +56,7 @@ static log4cxx::LayoutPtr make_syslog_layout()
 
 void write_to_syslog(std::string message) {
 	static const std::string prefix = make_syslog_prefix();
-	syslog(LOG_ERR, (prefix + message).c_str());
+	syslog(LOG_ERR, "%s", (prefix + message).c_str());
 }
 
 void write_to_syslog(
