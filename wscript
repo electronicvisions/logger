@@ -24,7 +24,7 @@ def configure(cfg):
     cfg.load('boost')
     cfg.load('gtest')
 
-    cfg.check_boost('system thread filesystem', uselib_store='BOOST4LOGGER')
+    cfg.check_boost('thread filesystem', uselib_store='BOOST4LOGGER')
     if getattr(cfg.options, 'enable_deprecated', False):
         Logs.pprint('PINK', "Using old-style logger (deprecated!)")
         cfg.env.INCLUDES_LOGGER = cfg.path.find_node('include').find_node('logger').find_node('deprecated').abspath()
